@@ -71,7 +71,7 @@ class AuthController {
       const accessToken = jwt.sign(
         { id: user._id },
         process.env.ACCESS_TOKEN_SECRET,
-        { expiresIn: "20s" },
+        { expiresIn: "5m" },
       );
       const refreshToken = jwt.sign(
         { id: user._id },
@@ -133,6 +133,9 @@ async refreshToken(req, res) {
         message: "User not found.",
       });
     }
+// console.log("Cookie Token:", refreshToken);
+// console.log("DB Token:", user.refreshToken);
+// console.log("Equal?", user.refreshToken === refreshToken);
 
     // Check if refresh token matches the one stored in DB
     if (user.refreshToken !== refreshToken) {

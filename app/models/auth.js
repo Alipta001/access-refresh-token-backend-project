@@ -15,7 +15,7 @@ const authSchema = new Schema({
         type: String,
         require: true
     },
-    refreshToekn:{
+    refreshToken:{
         type: String
     },
     isVerified:{
