@@ -6,7 +6,7 @@ const path = require("path");
 const helmet = require("helmet");
 const limiter = require("./app/utils/limit");
 const Session = require("express-session");
-const MongoStore = require("connect-mongo");
+const MongoStore = require("connect-mongo").default;
 const cookieParser = require("cookie-parser");
 
 //cors
@@ -33,12 +33,12 @@ app.use(helmet());
 app.use(cookieParser());
 
 app.use(
-  session({
+  Session({
     secret: process.env.SESSION_SECRET || "secret",
     resave: false,
     saveUninitialized: false,
     store: MongoStore.create({
-      mongoUrl: process.env.MONGO_URI,
+      mongoUrl: process.env.MONGO_URL,
     }),
     cookie: {
       maxAge: 1000 * 60 * 60 * 24, // 1 day
@@ -65,6 +65,8 @@ app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 //Routes
 const authRoutes = require("./app/routes/authRoutes");
 app.use("/auth", authRoutes);
+const homeRoutes = require("./app/routes/homeRoutes");
+app.use("/home", homeRoutes)
 
 const PORT = process.env.PORT || 4000;
 
